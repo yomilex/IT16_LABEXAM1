@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher | Secure Text Encryption</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <span class="logo-text">Caesar Cipher</span>
+                </div>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                    <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+            <p class="header-tagline">Secure encryption using the classic shift cipher algorithm</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Identity Input -->
+            <section class="card card-input" aria-labelledby="input-title">
+                <div class="card-header">
+                    <span class="step-badge">1</span>
+                    <h2 id="input-title" class="card-title">Enter Your Information</h2>
+                </div>
+                <p class="card-description">Provide your details to generate the plaintext for encryption.</p>
+
+                <div class="form-grid">
+                    <div class="input-wrapper">
+                        <div class="input-field">
+                            <input type="text" id="fullName" placeholder=" " autocomplete="name"
+                                aria-describedby="nameError">
+                            <label for="fullName">Full Name</label>
+                            <span class="input-hint">Letters and spaces only</span>
+                        </div>
+                        <div class="error-message" id="nameError" role="alert" aria-live="polite">
+                            <svg class="error-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span>Please enter a valid name</span>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-wrapper">
+                            <div class="input-field select-field">
+                                <select id="yearLevel" aria-describedby="yearError">
+                                    <option value="" disabled selected></option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                                <label for="yearLevel">Year Level</label>
+                                <svg class="select-arrow" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="error-message" id="yearError" role="alert" aria-live="polite">
+                                <svg class="error-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>Please select a year level</span>
+                            </div>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <div class="input-field select-field">
+                                <select id="course" aria-describedby="courseError">
+                                    <option value="" disabled selected></option>
+                                    <optgroup label="Computing & IT">
+                                        <option value="BSIT">BSIT</option>
+                                        <option value="BSCS">BSCS</option>
+                                        <option value="BSIS">BSIS</option>
+                                        <option value="BSEMC">BSEMC</option>
+                                        <option value="ACT">ACT</option>
+                                    </optgroup>
+                                    <optgroup label="Engineering">
+                                        <option value="BSCE">BSCE</option>
+                                        <option value="BSEE">BSEE</option>
+                                        <option value="BSECE">BSECE</option>
+                                        <option value="BSME">BSME</option>
+                                        <option value="BSCpE">BSCpE</option>
+                                        <option value="BSIE">BSIE</option>
+                                        <option value="BSChE">BSChE</option>
+                                    </optgroup>
+                                    <optgroup label="Business & Management">
+                                        <option value="BSBA">BSBA</option>
+                                        <option value="BSMA">BSMA</option>
+                                        <option value="BSA">BSA</option>
+                                        <option value="BSHRM">BSHRM</option>
+                                        <option value="BSTM">BSTM</option>
+                                        <option value="BSOA">BSOA</option>
+                                    </optgroup>
+                                    <optgroup label="Education">
+                                        <option value="BSED">BSED</option>
+                                        <option value="BEED">BEED</option>
+                                        <option value="BTLED">BTLED</option>
+                                    </optgroup>
+                                    <optgroup label="Health Sciences">
+                                        <option value="BSN">BSN</option>
+                                        <option value="BSMT">BSMT</option>
+                                        <option value="BSPharma">BSPharma</option>
+                                        <option value="BSPT">BSPT</option>
+                                        <option value="BSRadTech">BSRadTech</option>
+                                    </optgroup>
+                                    <optgroup label="Arts & Sciences">
+                                        <option value="BSPSYCH">BSPSYCH</option>
+                                        <option value="ABCOMM">ABCOMM</option>
+                                        <option value="ABPOLSCI">ABPOLSCI</option>
+                                        <option value="ABEnglish">ABEnglish</option>
+                                        <option value="BSCRIM">BSCRIM</option>
+                                    </optgroup>
+                                    <optgroup label="Agriculture">
+                                        <option value="BSAgri">BSAgri</option>
+                                        <option value="BSFT">BSFT</option>
+                                    </optgroup>
+                                </select>
+                                <label for="course">Course</label>
+                                <svg class="select-arrow" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="error-message" id="courseError" role="alert" aria-live="polite">
+                                <svg class="error-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>Please select a course</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Cipher Configuration -->
+            <section class="card card-config" aria-labelledby="config-title">
+                <div class="card-header">
+                    <span class="step-badge">2</span>
+                    <h2 id="config-title" class="card-title">Configure Cipher</h2>
+                </div>
+                <p class="card-description">Set the shift key value for the Caesar cipher algorithm.</p>
+
+                <div class="shift-input-container">
+                    <div class="input-wrapper">
+                        <div class="input-field shift-field">
+                            <input type="number" id="shiftKey" min="1" max="25" placeholder=" "
+                                aria-describedby="shiftError shiftInfo">
+                            <label for="shiftKey">Shift Key (N)</label>
+                            <div class="shift-range">
+                                <span class="range-min">1</span>
+                                <div class="range-bar">
+                                    <div class="range-fill" id="rangeFill"></div>
+                                </div>
+                                <span class="range-max">25</span>
+                            </div>
+                        </div>
+                        <div class="error-message" id="shiftError" role="alert" aria-live="polite">
+                            <svg class="error-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span>Enter a number between 1 and 25</span>
+                        </div>
+                    </div>
+                    <p class="info-text" id="shiftInfo">
+                        <svg class="info-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Each letter shifts by N positions. A with N=3 becomes D.
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary" id="encryptBtn" onclick="handleEncrypt()">
+                        <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Encrypt
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="decryptBtn" onclick="handleDecrypt()">
+                        <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 015.905-.75 1 1 0 001.937-.5A5.002 5.002 0 0010 2z" />
+                        </svg>
+                        Decrypt
+                    </button>
+                </div>
+
+                <button type="button" class="btn btn-ghost" id="clearBtn" onclick="handleClear()">
+                    <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Reset All Fields
+                </button>
+            </section>
+
+            <!-- Step 3: Results -->
+            <section class="card card-results" aria-labelledby="results-title">
+                <div class="card-header">
+                    <span class="step-badge">3</span>
+                    <h2 id="results-title" class="card-title">Transformation Results</h2>
+                </div>
+                <p class="card-description">View the plaintext, encrypted, and decrypted output below.</p>
+
+                <div class="results-grid">
+                    <!-- Plaintext Result -->
+                    <div class="result-panel" data-type="plaintext">
+                        <div class="result-header">
+                            <div class="result-label">
+                                <svg class="result-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 0v12h8V4H6z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Original Plaintext
+                            </div>
+                            <button type="button" class="copy-btn" onclick="copyToClipboard('plaintextResult')"
+                                aria-label="Copy plaintext">
+                                <svg class="copy-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
+                                    <path
+                                        d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z" />
+                                </svg>
+                                <span class="copy-text">Copy</span>
+                            </button>
+                        </div>
+                        <div class="result-content">
+                            <code class="result-text" id="plaintextResult">—</code>
+                        </div>
+                    </div>
+
+                    <!-- Encrypted Result -->
+                    <div class="result-panel" data-type="encrypted">
+                        <div class="result-header">
+                            <div class="result-label">
+                                <svg class="result-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                Encrypted Ciphertext
+                            </div>
+                            <button type="button" class="copy-btn" onclick="copyToClipboard('encryptedResult')"
+                                aria-label="Copy encrypted text">
+                                <svg class="copy-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
+                                    <path
+                                        d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z" />
+                                </svg>
+                                <span class="copy-text">Copy</span>
+                            </button>
+                        </div>
+                        <div class="result-content">
+                            <code class="result-text" id="encryptedResult">—</code>
+                        </div>
+                    </div>
+
+                    <!-- Decrypted Result -->
+                    <div class="result-panel" data-type="decrypted">
+                        <div class="result-header">
+                            <div class="result-label">
+                                <svg class="result-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path
+                                        d="M10 2a5 5 0 00-5 5v2a2 2 0 00-2 2v5a2 2 0 002 2h10a2 2 0 002-2v-5a2 2 0 00-2-2H7V7a3 3 0 015.905-.75 1 1 0 001.937-.5A5.002 5.002 0 0010 2z" />
+                                </svg>
+                                Decrypted Text
+                            </div>
+                            <button type="button" class="copy-btn" onclick="copyToClipboard('decryptedResult')"
+                                aria-label="Copy decrypted text">
+                                <svg class="copy-icon" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
+                                    <path
+                                        d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z" />
+                                </svg>
+                                <span class="copy-text">Copy</span>
+                            </button>
+                        </div>
+                        <div class="result-content">
+                            <code class="result-text" id="decryptedResult">—</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p class="footer-note">
+                <svg class="footer-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                        clip-rule="evenodd" />
+                </svg>
+                Only letters A–Z are shifted. Spaces, numbers, and special characters remain unchanged.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <svg class="toast-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                clip-rule="evenodd" />
+        </svg>
+        <span class="toast-message">Copied to clipboard</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
